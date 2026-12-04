@@ -6,22 +6,22 @@
  
 \subsection{Anforderungen an die Infrastruktur}
  
-Die Zielgruppe des Projekts sind Schüler und Schülerinnen bzw. Lehrkräfte. Bei Tests wird es wahrscheinlich am meisten verwendet werden. Diese Spitze muss es auch aushalten können. Aus dem Antrag ergeben sich die folgenden Bedingungen für den Teil von \Jai:
+Zielgruppe des Projekts sind Schülerinnen und Schüler sowie Lehrkräfte. Am stärksten wird die Plattform voraussichtlich bei Tests genutzt, wenn viele Personen gleichzeitig darauf zugreifen. Diese Lastspitzen muss das System aushalten. Aus dem Antrag ergeben sich für den Teil von \Jai die folgenden Anforderungen:
  
 \begin{itemize}
-  \item Die Plattform läuft auf einem Server in der Schule, welcher von den Lehrkräften zur Verfügung gestellt wird. Sollte kein Server bereitgestellt werden können, müsste sie lokal auf einem Rechner der Teammitglieder laufen.
-  \item Die Applikation auf dem Server soll sich jederzeit neu aufbauen lassen und sich, wenn nötig, vergrößern lassen.
-  \item Die Struktur bzw. das Modell der Datenbank wird umgesetzt und dokumentiert. Man soll erkennen können, welche Daten es gibt und wie sie miteinander unter welchen Beziehungen verbunden sind.
-  \item Die Datenbank soll mit Django verbunden werden. Das heißt, dass man über Django bzw. über das Frontend die Daten in der Datenbank darstellen kann.
-  \item Die Anmeldung soll über ein eigenes Active Directory laufen. Das wird nur aus dem Grund gemacht, damit ich auf meine Stunden komme.
-  \item Der Inhalt kann strukturiert importiert und auch exportiert werden.
-  \item Das System muss auch abgesichert sein, falls die Plattform aus irgendeinem Grund ausfallen sollte. Die Daten sollen möglichst gut wiederhergestellt werden.
-  \item Es sollen auch die Sicherheit, Geschwindigkeit, Belastbarkeit und Stabilität unter verschiedenen Bedingungen getestet und dokumentiert werden.
+  \item Die Plattform läuft auf einem Server in der Schule, den die Lehrkräfte zur Verfügung stellen. Kann kein Server bereitgestellt werden, läuft sie lokal auf einem Rechner eines Teammitglieds.
+  \item Die Umgebung auf dem Server lässt sich jederzeit neu aufbauen und bei Bedarf vergrößern.
+  \item Die Struktur der Datenbank wird umgesetzt und dokumentiert. Es muss erkennbar sein, welche Daten es gibt und in welchen Beziehungen sie zueinander stehen.
+  \item Die Datenbank wird mit Django verbunden, sodass die Daten über Django bzw. das Frontend dargestellt werden können.
+  \item Die Anmeldung erfolgt über ein eigenes Active Directory. Dies ist notwendig, da kein Zugriff auf das Active Directory der Schule besteht.
+  \item Inhalte können strukturiert importiert und exportiert werden.
+  \item Das System muss gegen einen Ausfall der Plattform abgesichert sein, und die Daten sollen sich möglichst vollständig wiederherstellen lassen.
+  \item Sicherheit, Geschwindigkeit, Belastbarkeit und Stabilität werden unter verschiedenen Bedingungen getestet und dokumentiert.
 \end{itemize}
  
 \subsection{Abgrenzung zu Backend und Frontend}
  
-Das Projekt wird unterteilt in Frontend, Backend und Infrastruktur. Mit Infrastruktur ist die Umgebung gemeint, in der Backend und Frontend dann laufen sollen. \Luca ist zuständig für die Logik, welche auf Django läuft, bzw. für den adaptiven Lernalgorithmus und die API, die eingebunden werden. \Jakob ist zuständig für das Frontend, also das, was der User sieht. Nach der Anmeldung über das Active Directory sind die Aufgaben wie folgt aufgeteilt: Die Django-Einstellungen gehören zum Backend. Von der Infrastruktur bekommt man das Verzeichnis, die Netzwerkverbindung, die User-Accounts bzw. Testkonten und auch Zertifikate, falls vorhanden. Bei der Datenbank ist die Struktur festgelegt, also die Tabellen bzw. die Beziehungen untereinander und die Regeln. Für die Umsetzung vom Backend bzw. die Django-Modelle und die Migration ist \Luca zuständig. Das Verwenden des Datenbankservers, die Backups und die Erreichbarkeit sind ebenso bei der Infrastruktur dabei. Die genauen Schnittstellen sind im Infrastrukturkonzept festgehalten (Meilenstein am 15.11.2026).
+Das Projekt gliedert sich in Frontend, Backend und Infrastruktur. Mit Infrastruktur ist die Umgebung gemeint, in der Backend und Frontend laufen. \Luca ist für die Logik zuständig, die auf Django läuft, also für den adaptiven Lernalgorithmus und die eingebundene API. \Jakob ist für das Frontend zuständig, also für alles, was die Benutzer sehen. Nach der Anmeldung über das Active Directory sind die Aufgaben wie folgt aufgeteilt: Die Django-Einstellungen gehören zum Backend. Von der Infrastruktur erhält das Backend das Verzeichnis, die Netzwerkverbindung, die Benutzerkonten bzw. Testkonten und, falls vorhanden, Zertifikate. Bei der Datenbank legt \Jai die Struktur fest, also die Tabellen, ihre Beziehungen und die Regeln. Die Umsetzung im Backend, also die Django-Modelle und die Migrationen, übernimmt \Luca. Der Betrieb des Datenbankservers, die Backups und die Erreichbarkeit gehören ebenfalls zur Infrastruktur. Die genauen Schnittstellen werden im Infrastrukturkonzept festgehalten (Meilenstein am 15.11.2026).
  
  
 \section{Begrifflichkeiten}
@@ -30,31 +30,31 @@ Das Projekt wird unterteilt in Frontend, Backend und Infrastruktur. Mit Infrastr
 \begin{tabular}{|p{4.2cm}|p{9.5cm}|}
 \hline
 \textbf{Begriff} & \textbf{Erklärung} \\ \hline
-Active Directory (AD) & Ein Dienst, mit dem man Benutzer und Gruppen in einem Netzwerk verwalten kann \\ \hline
-LDAP / LDAPS & Ein Protokoll, das für die Sicherheit der Benutzeranmeldung verwendet wird. LDAPS ist einfach die verschlüsselte Version davon \\ \hline
-Container & Eine Box, in der eine Anwendung mit allem läuft, was sie braucht \\ \hline
-Docker Compose & Ein Programm, das Container verwaltet und es ermöglicht, diese gemeinsam zu verwenden \\ \hline
-Reverse Proxy & Nimmt die Anfragen vom Client an und leitet diese weiter. Nimmt die Antwort und gibt sie an den Client zurück \\ \hline
+Active Directory (AD) & Ein Dienst, mit dem Benutzer und Gruppen in einem Netzwerk verwaltet werden \\ \hline
+LDAP / LDAPS & Ein Protokoll, mit dem eine Anwendung die Anmeldedaten von Benutzern bei einem Verzeichnisdienst überprüft. LDAPS ist die verschlüsselte Variante \\ \hline
+Virtuelle Maschine (VM) & Ein virtueller Computer, der auf einem physischen Rechner läuft und wie ein eigenständiger Rechner mit eigenem Betriebssystem verwendet werden kann \\ \hline
+Skript & Eine Datei mit Befehlen, die automatisch nacheinander ausgeführt werden, zum Beispiel um einen Server einzurichten \\ \hline
+Reverse Proxy & Nimmt Anfragen von Clients entgegen und leitet sie an die Anwendung weiter. Die Antwort der Anwendung gibt er anschließend an den Client zurück \\ \hline
 Horizontale / vertikale Skalierung & Vertikal bedeutet, den vorhandenen Server zu vergrößern. Horizontal bedeutet, mehr Server zu verwenden \\ \hline
-Primärschlüssel / Fremdschlüssel & Der Primärschlüssel ist ein einfaches Erkennungsmerkmal für die Zeile in der Datenbanktabelle. Ein Fremdschlüssel ist eine Spalte in einer Tabelle, die auf eine andere Tabelle verweist \\ \hline
-ER-Diagramm & Eine Darstellung, die zeigt, wie Daten in einer Datenbank aufgebaut sind und wie diese zusammenhängen \\ \hline
-Migration & Änderungen, z.\,B. in der Datenbank, die sich in Django ausführen lassen \\ \hline
-Transaktion & Datenänderungen, die nach Anweisung ausgeführt werden \\ \hline
-Lasttest / Stresstest & Lasten auf einem System testen und dokumentieren \\ \hline
+Primärschlüssel / Fremdschlüssel & Der Primärschlüssel kennzeichnet eine Zeile einer Datenbanktabelle eindeutig. Ein Fremdschlüssel ist eine Spalte, die auf eine andere Tabelle verweist \\ \hline
+ER-Diagramm & Eine Darstellung, die zeigt, wie die Daten einer Datenbank aufgebaut sind und wie sie zusammenhängen \\ \hline
+Migration & Eine Änderung, zum Beispiel an der Datenbankstruktur, die sich in Django automatisiert ausführen lässt \\ \hline
+Transaktion & Eine Gruppe von Datenänderungen, die entweder vollständig oder gar nicht ausgeführt wird \\ \hline
+Lasttest / Stresstest & Ein Test, bei dem ein System mit Last beansprucht und das Verhalten dokumentiert wird \\ \hline
 DSGVO & Datenschutz-Grundverordnung der EU \\ \hline
 \end{tabular}
 \end{center}
  
 \section{Serverinfrastruktur und Datenbank}
  
-\subsection{Reproduzierbarkeit und Container}
+\subsection{Reproduzierbarkeit und Einrichtung}
  
-Mit reproduzierbar ist gemeint, dass sich die Serverumgebung nachbauen lässt, z.\,B. durch eine Beschreibung. Die Einstellungen werden nicht von Hand gemacht, sondern sind in Dateien beschrieben. Somit kann man den Server einfach und ohne Probleme wiederherstellen. Außerdem hat man eine Dokumentation, auf die man zurückgehen kann, falls man etwas falsch umsetzt. Dafür werden Container verwendet, die über Docker laufen. In den Containern läuft eine Anwendung, die eigentlich immer gleich ist. Mit Docker Compose kann man diese gemeinsam mit einem Befehl starten. In unserem Fall wären das die Django-Anwendung, das Active Directory und die Datenbank. Diese Beschreibung und gegebenenfalls Code/Applikation liegt auf einem GitHub-Repository auf GitHub. Man kann das unendlich oft herunterklonen und selbst auf einem Server verwenden. Die Passwörter von den Usern liegen dann immer in den jeweiligen Servern lokal.
+Reproduzierbar bedeutet, dass sich die Serverumgebung jederzeit nachbauen lässt, zum Beispiel anhand einer Beschreibung. Die Einstellungen werden nicht von Hand vorgenommen, sondern in Skripten und Konfigurationsdateien festgehalten. Dadurch lässt sich der Server einfach und zuverlässig wiederherstellen. Außerdem entsteht eine Dokumentation, auf die man zurückgreifen kann, wenn bei der Umsetzung ein Fehler passiert. Die Anwendung läuft direkt auf dem Server, ohne Container. Auf dem Server laufen die Django-Anwendung und die Datenbank. Das Active Directory läuft getrennt davon auf einer eigenen virtuellen Maschine (VM). Die Skripte, Konfigurationsdateien und der Code liegen in einem GitHub-Repository. Das Repository kann beliebig oft heruntergeladen (geklont) und auf einem Server verwendet werden. Passwörter und andere Zugangsdaten gehören nicht ins Repository, sondern liegen lokal auf dem jeweiligen Server.
  
  
 \subsection{Skalierbarkeit und Reverse Proxy}
  
-Mit skalierbar ist gemeint, dass das System auch mit mehr Benutzern gut funktioniert. Um das zu schaffen, kann man entweder stärkere Hardware für den Server hernehmen oder mehrere Server verwenden. Sollte man mehrere Datenbanken hernehmen müssen, müssen die Daten in einem gemeinsamen Cache gespeichert werden, damit man keine Duplikate hat \parencite[Kap.~1 und 5]{kleppmann2017}. Ein Reverse Proxy nimmt die Anfrage (z.\,B. nginx) an und kümmert sich um die Verbindung TLS (Transport Layer Security), indem er sie weiterleitet. Diese Anfrage wird dann an einen Server (z.\,B. Gunicorn-Server oder ein Testserver) versendet. Daraus ergibt sich dann die schlussendliche Anwendung. Sie besteht aus der Verbindung von Browser, Reverse Proxy, Django-Anwendung und Datenbank. Zusätzlich liegen auch die Backups auf demselben Server (siehe Abbildung~\ref{fig:architektur}).
+Skalierbar bedeutet, dass das System auch mit mehr Benutzern gut funktioniert. Dafür kann man entweder stärkere Hardware für den Server verwenden oder die Last auf mehrere Server verteilen. Müssen mehrere Datenbanken eingesetzt werden, müssen ihre Daten abgeglichen werden, damit keine Duplikate oder Widersprüche entstehen \parencite[Kap.~1 und 5]{kleppmann2017}. Ein Reverse Proxy (z.\,B. nginx) nimmt die Anfragen der Browser entgegen und übernimmt die verschlüsselte Verbindung über TLS (Transport Layer Security). Danach leitet er die Anfrage an einen Anwendungsserver weiter (z.\,B. Waitress oder einen Testserver). Daraus ergibt sich der Aufbau der Anwendung: Er besteht aus Browser, Reverse Proxy, Django-Anwendung und Datenbank. Zusätzlich liegen die Backups auf demselben Server (siehe Abbildung~\ref{fig:architektur}).
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{Bilder/Kumar/Architekturübersicht.png}
@@ -64,31 +64,31 @@ Mit skalierbar ist gemeint, dass das System auch mit mehr Benutzern gut funktion
  
 \subsection{Relationale Datenbank}
  
-Für die Plattform werden viele verschiedene Daten benötigt, die zusammenhängen, wie Benutzer, Lerninhalte, Lernkarten, Tests und Ergebnisse. Dafür ist eine relationale DB gut geeignet. Mit Fremdschlüsseln und Primärschlüsseln wird dafür gesorgt, dass die Verbindung zwischen den Daten passt. Obwohl Django mit verschiedensten Datenbanken arbeiten kann, haben wir uns für PostgreSQL entschieden, da es gut für Django geeignet ist und weil wir schon viel Erfahrung mit PostgreSQL gemacht haben. Die Datenbank läuft in einem Container. Die Datenbank sollte möglichst auf Sicherheit ausgelegt sein. Das bedeutet, dass man auf die Daten nur zugreifen kann, wenn man die Anwendung verwendet oder die Admin-Passwörter hat.
+Die Plattform benötigt viele zusammenhängende Daten, etwa Benutzer, Lerninhalte, Lernkarten, Tests und Ergebnisse. Dafür eignet sich eine relationale Datenbank gut. Primär- und Fremdschlüssel stellen sicher, dass die Verbindungen zwischen den Daten stimmen. Django kann mit verschiedenen Datenbanken arbeiten. Wir haben uns für PostgreSQL entschieden, da es gut mit Django zusammenarbeitet und wir bereits Erfahrung damit haben. Die Datenbank sollte möglichst sicher betrieben werden. Das bedeutet, dass nur über die Anwendung oder mit den Admin-Zugangsdaten auf die Daten zugegriffen werden kann.
  
 \section{Datenbankstruktur}
  
 \subsection{Aufgabe und Vorgehen}
  
-\Jai ist dafür zuständig, dass die Datenbank definiert und erstellt wird und danach in der Serverinfrastruktur eingeführt wird. Dabei geht es darum, die Daten in ihren jeweiligen Tabellen passend einzuführen und zusammenzuhängen. Die Umsetzung in der DB übernehme ich, aber die Daten in der Logik einzuführen macht \Luca. Damit diese zwei Branches zusammengeführt werden können, wird \Jai diese gemeinsam mit \Luca besprechen und daran arbeiten. Das Vorgehen ist so geplant:
+\Jai ist dafür zuständig, die Datenbank zu definieren, zu erstellen und in die Serverinfrastruktur einzubinden. Dabei werden die Daten sinnvoll auf Tabellen aufgeteilt und miteinander verknüpft. Die Struktur der Datenbank legt \Jai fest, die Daten in der Logik verwendet \Luca. Damit beide Teile zusammenpassen, stimmt sich \Jai eng mit \Luca ab. Das Vorgehen ist wie folgt geplant:
  
 \begin{itemize}
-  \item Die Daten, die für die Applikation nötig sind, werden gesammelt.
-  \item Die Daten werden in Entitäten gegliedert, und es wird auch festgelegt, wie sie zusammenhängen.
-  \item Für die Tabellen, die definiert sind, werden die Schlüssel und Regeln festgelegt.
-  \item Das Ergebnis wird als ER-Diagramm dargestellt. Dieses wird ebenso dokumentiert.
-  \item Die Struktur wird gemeinsam mit \Luca und \Jakob abgestimmt und danach in Django aufgerufen und dargestellt.
+  \item Die Daten, die für die Anwendung nötig sind, werden gesammelt.
+  \item Die Daten werden in Entitäten gegliedert, und ihre Zusammenhänge werden festgelegt.
+  \item Für die definierten Tabellen werden Schlüssel und Regeln festgelegt.
+  \item Das Ergebnis wird als ER-Diagramm dargestellt und dokumentiert.
+  \item Die Struktur wird gemeinsam mit \Luca und \Jakob abgestimmt und anschließend in Django eingebunden und dargestellt.
 \end{itemize}
  
-Als Ausgangspunkt dient das Einrichten des Servers.
+Als Ausgangspunkt dient die Einrichtung des Servers.
  
 \subsection{Grundbegriffe}
  
-Eine relationale Datenbank wird verwendet, um Daten in Tabellen zu speichern. In den Datensätzen wird der Primärschlüssel eindeutig gekennzeichnet. Für die Beziehungen zwischen den Tabellen wird der Fremdschlüssel verwendet. Wenn viele Datensätze zu einem anderen (z.\,B. Lernkarten zu einem Lerninhalt) gehören, redet man von einer 1-zu-n-Beziehung. Dazu wird eine Zwischentabelle benötigt.
+Eine relationale Datenbank speichert Daten in Tabellen. Jeder Datensatz wird durch einen Primärschlüssel eindeutig gekennzeichnet. Beziehungen zwischen Tabellen werden mit Fremdschlüsseln abgebildet. Gehören viele Datensätze zu einem anderen (z.\,B. mehrere Lernkarten zu einem Lerninhalt), spricht man von einer 1-zu-n-Beziehung. Können dagegen auf beiden Seiten viele Datensätze miteinander verbunden sein (z.\,B. viele Benutzer und viele Lernkarten), spricht man von einer n-zu-m-Beziehung. Dafür wird eine Zwischentabelle benötigt.
  
 \subsection{Entwurf der Datenbankstruktur}
  
-Durch die Anforderungen kann man die Tabellenübersicht darstellen. Es kann sein, dass sich die Felder bei der Umsetzung noch ändern.
+Aus den Anforderungen ergibt sich die folgende Tabellenübersicht. Bei der Umsetzung können sich die Felder noch ändern.
  
 \begin{center}
 \small
@@ -106,7 +106,7 @@ Wiederholungs-\newline status & Aktueller Planungszustand einer Lernkarte für e
 \end{tabular}
 \end{center}
  
-Die Beziehungen sind in Abbildung~\ref{fig:er} als ER-Diagramm zu erkennen. Der Lernfortschritt wird über den gesamten Lernstatus und die Antworten berechnet. Wiederholungen haben auch einen Einfluss darauf. Das Active Directory sorgt dafür, dass genau der Status des angemeldeten Benutzers angezeigt wird. Damit man die anderen Benutzer nicht beeinflusst, werden Passwörter und Benutzernamen oder Login-Mail verwendet.
+Die Beziehungen sind in Abbildung~\ref{fig:er} als ER-Diagramm dargestellt. Der Lernfortschritt wird aus dem gesamten Lernstatus und den gegebenen Antworten berechnet, auch Wiederholungen beeinflussen ihn. Das Active Directory stellt sicher, dass jeweils nur der Status des angemeldeten Benutzers angezeigt wird. Damit andere Benutzer nicht beeinflusst werden, erfolgt die Anmeldung mit Benutzername oder Login-Mail und Passwort.
  
 \begin{figure}[htbp]
   \centering
@@ -117,31 +117,31 @@ Die Beziehungen sind in Abbildung~\ref{fig:er} als ER-Diagramm zu erkennen. Der 
  
 \subsection{Regeln}
  
-Regeln müssen auch für die Logik festgelegt werden:
+Auch für die Logik müssen Regeln festgelegt werden:
  
 \begin{itemize}
-  \item \textbf{Eindeutigkeit:} Pro Benutzer gibt es einen eigenen Status. Die Datenbank muss das sicherstellen.
-  \item \textbf{Löschverhalten:} Wenn ein Benutzer gelöscht wird, werden auch die zusätzlichen Informationen gelöscht, die mit gespeichert wurden.
-  \item \textbf{Änderungen:} Änderungen müssen im Repository eingecheckt werden, damit jeder den gleichen Stand hat und damit die Änderungen nachvollzogen werden können.
+  \item \textbf{Eindeutigkeit:} Pro Benutzer gibt es genau einen eigenen Status. Das muss die Datenbank sicherstellen.
+  \item \textbf{Löschverhalten:} Wird ein Benutzer gelöscht, werden auch die zugehörigen gespeicherten Informationen gelöscht.
+  \item \textbf{Änderungen:} Änderungen werden im Repository eingecheckt, damit alle den gleichen Stand haben und die Änderungen nachvollziehbar bleiben.
 \end{itemize}
  
 \section{Active-Directory-Anbindung}
  
 \subsection{Verzeichnisdienste und Protokolle}
  
-In Netzwerken verwaltet normalerweise das Active Directory die Konten, Gruppen und die Passwörter. Das wird dann wahrscheinlich für unsere Lernplattform verwendet werden, damit sich die Lernenden nicht jedes Mal neu registrieren müssen, sondern sich einfach anmelden und bei ihrem letzten Stand weitermachen können. Für dieses Projekt wird ein eigenes AD erstellt. Es läuft auf dem Server neben der Anwendung. Testkonten werden verwendet, um dies zu testen. Für die Anwendung ist das irrelevant, es dient eher zur Dokumentation und zum Optimieren. Die Anmeldung funktioniert außerdem eins zu eins gleich wie beim Schul-AD. Die Anwendung und das AD müssen sicher verknüpft werden. Dafür wäre ein Protokoll wie LDAP geeignet. Es nimmt das Passwort und den Benutzernamen und prüft diese beim Verzeichnis (siehe Abbildung~\ref{fig:ad}). Dabei ist Folgendes zu beachten:
+In Netzwerken verwaltet üblicherweise das Active Directory die Konten, Gruppen und Passwörter. Für die Lernplattform wird es verwendet, damit sich die Lernenden nicht jedes Mal neu registrieren müssen, sondern sich anmelden und an ihrem letzten Stand weitermachen können. Da kein Zugriff auf das Active Directory der Schule besteht, wird für dieses Projekt ein eigenes AD erstellt. Es läuft auf einer eigenen virtuellen Maschine (VM) und damit getrennt vom Anwendungsserver. Zum Testen werden Testkonten verwendet. Die Anmeldung funktioniert dabei genauso wie beim Schul-AD. Anwendung und AD müssen sicher miteinander verbunden werden. Dafür eignet sich ein Protokoll wie LDAP: Es nimmt Benutzername und Passwort entgegen und prüft sie beim Verzeichnisdienst (siehe Abbildung~\ref{fig:ad}). Dabei ist Folgendes zu beachten:
  
 \begin{itemize}
-  \item \textbf{Verschlüsselung:} Das Übertragen von Passwörtern muss sicher sein. Sie dürfen nicht unverschlüsselt versendet werden.
-  \item \textbf{Rechte sicher anwenden:} Für Arbeiten, Optimierung und Wartung des Systems sollten nur Konten verwendet werden, welche diese Rechte haben, wie z.\,B. Admin.
-  \item \textbf{Gruppen und Rollen:} AD-Gruppierungen (z.\,B. Lernende) bekommen ihre eigenen Rollen mit eigenen Rechten.
-  \item \textbf{Ausfall:} Sollte das AD ausfallen, muss trotzdem ein Noteingang für Admins eingebaut werden, damit an diesem gearbeitet werden kann.
+  \item \textbf{Verschlüsselung:} Passwörter müssen sicher übertragen werden und dürfen nicht unverschlüsselt versendet werden.
+  \item \textbf{Rechte sicher anwenden:} Für Einrichtung, Optimierung und Wartung des Systems sollten nur Konten mit den entsprechenden Rechten verwendet werden, z.\,B. Administratorkonten.
+  \item \textbf{Gruppen und Rollen:} AD-Gruppen (z.\,B. Lernende) erhalten eigene Rollen mit eigenen Rechten.
+  \item \textbf{Ausfall:} Fällt das AD aus, muss es trotzdem einen Notzugang für Administratoren geben, damit sie am System arbeiten können.
 \end{itemize}
  
  
 \subsection{Anbindung an Django}
  
-Der Anmeldeprozess muss dann entsprechend auch in Django eingebaut werden, welches LDAP unterstützt. Dafür stellt Django eigene Pakete zur Verfügung. Welche verwendet werden, wird dann beim tatsächlichen Programmieren in Django entschieden (voraussichtlich \emph{django-auth-ldap}). Laut dessen Dokumentation prüft es Benutzer gegen den LDAP-Dienst und wird auch verwendet, um diese zu verwalten \parencite{django-auth-ldap}. Die Einstellungen muss \Luca machen. Durch die Netzwerkverbindung und die DB-Infrastruktur wird diese zum Arbeiten bereitgestellt.
+Der Anmeldeprozess muss auch in Django eingebaut werden. Django unterstützt LDAP und stellt dafür Pakete zur Verfügung. Welches davon verwendet wird, wird bei der Umsetzung in Django entschieden (voraussichtlich \emph{django-auth-ldap}). Laut Dokumentation prüft dieses Paket Benutzer gegen den LDAP-Dienst und kann sie auch verwalten \parencite{django-auth-ldap}. Die Einstellungen nimmt \Luca vor. Die Infrastruktur stellt dafür die Netzwerkverbindung zum AD und die Datenbank bereit.
  
 \begin{figure}[htbp]
   \centering
@@ -152,13 +152,13 @@ Der Anmeldeprozess muss dann entsprechend auch in Django eingebaut werden, welch
  
 \section{Import und Export von Lerninhalten}
  
-Für die Lernplattform werden Inhalte gebraucht, die dann durch eine Importfunktion implementiert werden sollen. Mit Import- und Exportfunktionen soll es ermöglicht werden, effizient und möglichst genau Dateien einzuladen oder herauszukopieren (siehe Abbildung~\ref{fig:importexport}). Dabei sind die folgenden Sachen abzuklären:
+Die Lernplattform benötigt Inhalte, die über eine Importfunktion eingespielt werden. Mit Import- und Exportfunktionen sollen Dateien effizient und möglichst fehlerfrei eingelesen bzw. ausgegeben werden können (siehe Abbildung~\ref{fig:importexport}). Dabei sind die folgenden Punkte zu klären:
  
 \begin{itemize}
-  \item \textbf{Format:} CSV ist am einfachsten zu implementieren und auch am einfachsten beim Schreiben der Fragen.
-  \item \textbf{Prüfung:} Nach dem Import der Daten muss geprüft werden, ob diese eh richtig implementiert wurden.
-  \item \textbf{Keine Duplikate:} Sollte derselbe Datensatz mehrmals importiert werden, wird dieser nur einmal übernommen und nicht mehrmals.
-  \item \textbf{Umfang des Exports:} Inhalte und User-Lernstände sind zwei unterschiedliche Themen, die dann entsprechend aufgeteilt exportiert werden können.
+  \item \textbf{Format:} CSV ist am einfachsten zu implementieren und auch beim Schreiben der Fragen am einfachsten zu handhaben.
+  \item \textbf{Prüfung:} Nach dem Import muss geprüft werden, ob die Daten korrekt übernommen wurden.
+  \item \textbf{Keine Duplikate:} Wird derselbe Datensatz mehrmals importiert, wird er nur einmal übernommen.
+  \item \textbf{Umfang des Exports:} Inhalte und Lernstände der Benutzer sind zwei getrennte Themen und können daher getrennt exportiert werden.
 \end{itemize}
  
  
@@ -173,27 +173,27 @@ Für die Lernplattform werden Inhalte gebraucht, die dann durch eine Importfunkt
  
 \subsection{Sicherheit und Datenschutz}
  
-Die Plattform speichert persönliche Daten von den Benutzern. Deshalb werden Ideen von der DSGVO möglichst gut übernommen. Dabei wird eine Liste der häufigsten Risiken beachtet, z.\,B. falsche Zugriffsrechte oder Fehler etc.~\parencite{owasp-top-ten} Einer der wichtigsten Punkte, die zu beachten sind, ist, dass die Datenbank nur über die Plattform erreichbar ist. Diese Verbindung muss möglichst sicher verschlüsselt werden (ein mögliches Protokoll wäre TLS, wird erst bei der Umsetzung entschieden).
+Die Plattform speichert persönliche Daten der Benutzer. Deshalb werden die Grundsätze der DSGVO so gut wie möglich berücksichtigt. Dabei wird eine Liste der häufigsten Sicherheitsrisiken beachtet, z.\,B. falsche Zugriffsrechte oder Fehlkonfigurationen~\parencite{owasp-top-ten}. Einer der wichtigsten Punkte ist, dass die Datenbank nur über die Plattform erreichbar ist. Diese Verbindung muss möglichst sicher verschlüsselt werden (ein mögliches Protokoll ist TLS; die Entscheidung fällt bei der Umsetzung).
  
 \subsection{Datensicherung und Wiederherstellung}
  
-In der PostgreSQL-Dokumentation gibt es verschiedenste Arten, die Datenbank zu sichern (z.\,B. Backup, SQL-Dateien, die man in einer Reihenfolge ausführt, um eine DB wiederherzustellen -- SQL-Dump \parencite{postgres-backup-restore}). Die Sicherung soll sorgfältig und regelmäßig laufen, damit die DB sicher bleibt. Backups sollten außerdem getestet werden, weil laut \textcite[Kap.~26]{beyer2016sre} ein Backup, das nicht getestet wurde, kein richtiges Backup ist. Das AD sollte auch gesichert werden, damit die User und deren Fortschritt wiederhergestellt werden können.
+Die PostgreSQL-Dokumentation beschreibt verschiedene Arten, die Datenbank zu sichern, z.\,B. den SQL-Dump, also eine Datei mit SQL-Befehlen, die nacheinander ausgeführt werden, um die Datenbank wiederherzustellen \parencite{postgres-backup-restore}. Die Sicherung soll sorgfältig und regelmäßig laufen, damit die Daten geschützt bleiben. Backups sollten außerdem getestet werden, denn laut \textcite[Kap.~26]{beyer2016sre} ist ein Backup, das nie getestet wurde, kein richtiges Backup. Auch das AD sollte gesichert werden, damit die Benutzer und ihr Fortschritt wiederhergestellt werden können.
  
 \section{Teststrategie}
  
 \subsection{Testarten und Werkzeuge}
  
-Es ist sehr sinnvoll, verschiedene Tests auszuführen, um zu prüfen, ob die Infrastruktur diese Bedingungen eh erfüllt. Dafür gibt es Performancetests, die z.\,B. Antwortzeiten unter verschiedenen Bedingungen messen. Lasttests sind sinnvoll, um die Grenzen des Systems herauszufinden, z.\,B. wenn eine ganze Klasse mit der Plattform arbeitet. Es ist auch sinnvoll zu testen, was über eine längere Dauer beim Verwenden der Plattform passiert. Sicherheitstests sind auch wichtig zum Testen der Schwachstellen bei der Anmeldung \parencite[Kap.~17]{beyer2016sre}. Außerdem sollte auch getestet werden, ob sich der Server durch das Repository neu aufbauen lässt.
+Es ist sinnvoll, verschiedene Tests durchzuführen, um zu prüfen, ob die Infrastruktur die Anforderungen erfüllt. Performancetests messen z.\,B. die Antwortzeiten unter verschiedenen Bedingungen. Lasttests zeigen die Grenzen des Systems auf, etwa wenn eine ganze Klasse gleichzeitig mit der Plattform arbeitet. Außerdem sollte getestet werden, wie sich das System bei längerer Nutzung verhält. Sicherheitstests sind wichtig, um Schwachstellen bei der Anmeldung zu finden \parencite[Kap.~17]{beyer2016sre}. Zusätzlich wird getestet, ob sich der Server mithilfe des Repositorys neu aufbauen lässt.
  
 \subsection{Messgrößen}
  
-Folgende Messzeiten sind festzustellen und zu dokumentieren:
+Folgende Messgrößen werden erfasst und dokumentiert:
  
 \begin{itemize}
   \item die Antwortzeit,
   \item die Fehlerrate,
-  \item die Anfragen pro Sekunde und die Auslastung von CPU,
-  \item Speicher und Datenbank.
+  \item die Anfragen pro Sekunde,
+  \item die Auslastung von CPU, Speicher und Datenbank.
 \end{itemize}
  
 Die Ergebnisse werden dokumentiert und ausgewertet.
@@ -202,10 +202,10 @@ Die Ergebnisse werden dokumentiert und ausgewertet.
  
 \subsection{Positionierung, Ziele und Kriterien}
  
-Grundsätzlich geht es darum, eine selbst betriebene Lernplattform für Schüler zu erstellen, bei der die Anmeldung über das Active Directory läuft. Dabei soll beachtet werden, dass die Infrastruktur sich neu aufbauen lässt und auch, dass die Lerninhalte richtig implementiert werden. Diese können in 4 Kriterien aufgeteilt werden:
+Ziel ist eine selbst betriebene Lernplattform für Schülerinnen und Schüler, bei der die Anmeldung über das Active Directory läuft. Dabei muss sich die Infrastruktur neu aufbauen lassen, und die Lerninhalte müssen korrekt eingebunden werden. Daraus ergeben sich vier Kriterien:
  
 \begin{itemize}
-  \item Skalierung und Betreiben der DB,
+  \item Skalierung und Betrieb der Datenbank,
   \item Verbindung mit der Datenbank,
   \item Qualität und Offenheit von Import und Export,
   \item Kontrolle über die Daten.
@@ -213,68 +213,68 @@ Grundsätzlich geht es darum, eine selbst betriebene Lernplattform für Schüler
  
 \subsection{Auswahl der Konkurrenz}
  
-Durch Recherche hat \Jai andere Lernplattformen gefunden, die grundsätzlich dasselbe machen. Dabei habe ich mich für Moodle, Anki und Quizlet entschieden. Während Moodle eher eine Lernplattform ist, die sogar von Schulen und Hochschulen verwendet wird, sind Anki und Quizlet Lernkarten-Programme. Sie machen grundsätzlich dasselbe, haben aber andere Weisen, wie sie es umgesetzt haben. Alle arbeiten mit Lernen mit Karten, unterscheiden sich aber durch Folgendes:
+Durch Recherche hat \Jai Lernplattformen gefunden, die grundsätzlich dasselbe Ziel verfolgen. Ausgewählt wurden Moodle, Anki und Quizlet. Moodle ist eine Lernplattform, die auch von Schulen und Hochschulen eingesetzt wird. Anki und Quizlet sind Lernkartenprogramme. Alle drei arbeiten mit Lernkarten bzw. Lerninhalten, unterscheiden sich aber im Betrieb:
  
 \begin{itemize}
-  \item Anki läuft lokal,
+  \item Anki läuft lokal auf dem Gerät,
   \item Quizlet ist ein Cloud-Dienst.
 \end{itemize}
  
-Für die Analyse wurde die öffentliche Dokumentation der Hersteller verwendet. Es wurden keine eigenen Tests durchgeführt.
+Für die Analyse wurde die öffentliche Dokumentation der Hersteller verwendet. Eigene Tests wurden nicht durchgeführt.
  
 \subsection{Moodle}
  
 \textbf{Stärken.}
 \begin{enumerate}
-  \item Skalierbarkeit: Die Schichten der Anwendung sind klar getrennt. Dadurch kann Moodle auf mehrere Webserver verteilt werden, die dieselbe Datenbank benutzen \parencite{moodle-performance}.
-  \item Verzeichnisanbindung: Moodle kann Anmeldungen über LDAP prüfen, bzw. auch mit Microsoft Active Directory \parencite{moodle-ldap}.
-  \item Passwörter: Die Passwörter von den Usern müssen nicht in Moodle gespeichert werden \parencite{moodle-ldap}.
+  \item Skalierbarkeit: Die Schichten der Anwendung sind klar getrennt. Dadurch kann Moodle auf mehrere Webserver verteilt werden, die dieselbe Datenbank verwenden \parencite{moodle-performance}.
+  \item Verzeichnisanbindung: Moodle kann Anmeldungen über LDAP prüfen, auch mit Microsoft Active Directory \parencite{moodle-ldap}.
+  \item Passwörter: Die Passwörter der Benutzer müssen nicht in Moodle gespeichert werden \parencite{moodle-ldap}.
 \end{enumerate}
  
 \textbf{Schwächen.}
 \begin{enumerate}
-  \item Viel Einrichtungsaufwand: Auch bei gleichem Servertyp wie AD kann jede Installation eine ganz andere Verzeichnisstruktur haben. Die Einstellungen müssen deshalb jedes Mal angepasst werden \parencite{moodle-ldap}.
+  \item Hoher Einrichtungsaufwand: Auch bei demselben Servertyp kann jede Installation eine andere Verzeichnisstruktur haben. Die Einstellungen müssen deshalb jedes Mal angepasst werden \parencite{moodle-ldap}.
   \item Einschränkungen: Laut Dokumentation funktionieren bei Active Directory manche Vorgänge nicht, zum Beispiel das Aktualisieren von Daten im Verzeichnis. Die Anmeldung selbst ist davon nicht betroffen \parencite{moodle-ldap}.
-  \item Viel Feintuning: Im Betrieb sind manuelle Anpassungen nötig, zum Beispiel bei den Apache-Einstellungen. Bei sehr großen Systemen mit Lastverteilung wird die Leistung von Dateispeicher und Cache wichtig \parencite{moodle-performance}.
+  \item Viel Feintuning: Im Betrieb sind manuelle Anpassungen nötig, zum Beispiel bei den Apache-Einstellungen. Bei sehr großen Systemen mit Lastverteilung werden außerdem die Leistung von Dateispeicher und Cache wichtig \parencite{moodle-performance}.
 \end{enumerate}
  
-\textbf{Chancen.} Eine schlankere Plattform kann den Betrieb einfacher machen, indem die AD-Einstellungen fertig dokumentiert sind und alles als Container versioniert im Repository bereitgestellt wird.
+\textbf{Chancen.} Eine schlankere Plattform kann den Betrieb vereinfachen, indem die AD-Einstellungen fertig dokumentiert sind und die Einrichtung des Servers als Skripte versioniert im Repository bereitgestellt wird.
  
 \subsection{Anki}
  
 \textbf{Stärken.}
 \begin{enumerate}
   \item Austauschformat: Ein Deckpaket (.apkg) enthält Karten, Notizen, Notiztypen sowie Ton- und Bilddateien in einer einzigen Datei \parencite{anki-exporting}.
-  \item Import fügt nur hinzu: Beim Import eines Deckpakets werden die Inhalte der Sammlung hinzugefügt und nichts überschrieben \parencite{anki-exporting}.
-  \item Inhalt und Lernstand getrennt: Beim Export kann man die Lerninformationen weglassen, damit ein Deck sauber weitergegeben werden kann \parencite{anki-exporting}.
+  \item Import fügt nur hinzu: Beim Import eines Deckpakets werden die Inhalte der Sammlung hinzugefügt, und nichts wird überschrieben \parencite{anki-exporting}.
+  \item Inhalt und Lernstand getrennt: Beim Export können die Lerninformationen weggelassen werden, sodass ein Deck sauber weitergegeben werden kann \parencite{anki-exporting}.
 \end{enumerate}
  
 \textbf{Schwächen.}
 \begin{enumerate}
   \item Gefährlicher Vollimport: Wird eine Collection-Datei (.colpkg) importiert, werden alle aktuellen Karten gelöscht und durch den Inhalt der Datei ersetzt \parencite{anki-exporting}.
-  \item Eingeschränkter Rückimport: Ein Textexport kann nur dann zuverlässig wieder importiert werden, wenn das erste Feld nicht verändert wird \parencite{anki-exporting}.
+  \item Eingeschränkter Rückimport: Ein Textexport lässt sich nur dann zuverlässig wieder importieren, wenn das erste Feld nicht verändert wird \parencite{anki-exporting}.
   \item Austausch per Datei: Inhalte werden von Hand als Dateien weitergegeben. Eine zentrale Benutzer- und Rechteverwaltung für den Schulbetrieb kommt in den untersuchten Teilen der Dokumentation nicht vor.
 \end{enumerate}
  
-\textbf{Chancen.} Die Ideen vom Import, der nur hinzufügt, und vom getrennten Export von Inhalt und Lernstand lassen sich in einem zentralen System mit Rechteverwaltung und einer Vorschau vor dem Import besser umsetzen.
+\textbf{Chancen.} Die Ideen des nur hinzufügenden Imports und des getrennten Exports von Inhalt und Lernstand lassen sich in einem zentralen System mit Rechteverwaltung und einer Vorschau vor dem Import besser umsetzen.
  
 \subsection{Quizlet}
  
 \textbf{Stärken.}
 \begin{enumerate}
-  \item Export eigener Sets: Begriffe und Definitionen von eigenen Sets können exportiert werden \parencite{quizlet-exporting}.
-  \item Freigabe: Das Hilfecenter beschreibt Einstellungen für die Sichtbarkeit von Sets, für Bearbeitungsrechte und für Passwortschutz \parencite{quizlet-sharing}.
+  \item Export eigener Sets: Begriffe und Definitionen eigener Sets können exportiert werden \parencite{quizlet-exporting}.
+  \item Freigabe: Das Hilfecenter beschreibt Einstellungen für die Sichtbarkeit von Sets, für Bearbeitungsrechte und für den Passwortschutz \parencite{quizlet-sharing}.
   \item Komfort: Sets können gedruckt, eingebettet und in den mobilen Apps offline gelernt werden \parencite{quizlet-sharing}.
 \end{enumerate}
  
 \textbf{Schwächen.}
 \begin{enumerate}
-  \item Eingeschränkter Export: Bilder können aus Urheberrechtsgründen nicht exportiert werden, und kopierte Sets lassen sich gar nicht exportieren \parencite{quizlet-exporting}.
+  \item Eingeschränkter Export: Bilder können aus urheberrechtlichen Gründen nicht exportiert werden, und kopierte Sets lassen sich gar nicht exportieren \parencite{quizlet-exporting}.
   \item Premium-Beschränkungen: In der kostenlosen Version können Sets, die mit Premium-Funktionen erstellt wurden, nicht kopiert und gespeichert werden \parencite{quizlet-copying}.
   \item Abhängigkeit vom Anbieter: Die Inhalte liegen auf der Plattform des Anbieters. Die Schule hat keinen Einfluss auf Betrieb und Datenspeicherung.
 \end{enumerate}
  
-\textbf{Chancen.} Eine selbst betriebene Plattform kann Inhalte vollständig mit Medien exportierbar halten, und die Daten bleiben bei der Schule.
+\textbf{Chancen.} Eine selbst betriebene Plattform kann Inhalte vollständig und samt Medien exportierbar halten, und die Daten bleiben bei der Schule.
  
 \subsection{Gesamtvergleich}
  
@@ -288,31 +288,31 @@ Anki & Austauschpaket, Import fügt nur hinzu & Vollimport löscht Karten, Austa
 Quizlet & Einfacher Export eigener Sets & Kein Export von Bildern, abhängig vom Anbieter & Offenes, vollständiges Exportformat, eigene Datenhaltung \\ \hline
 \end{tabular}
 \end{center}
-In der Dokumentation steht, dass das AD-Backend über Domänenname, Suchbasis und TLS läuft. Über den Domänencontroller findet es den DNS und legt User, die nur im AD vorhanden sind, beim ersten Login in der lokalen Datenbank an \parencite{reviewboard-ad}.
+Die Dokumentation von Review Board beschreibt, dass das AD-Backend über Domänenname, Suchbasis und TLS konfiguriert wird. Über den Domänencontroller findet es den DNS-Dienst und legt Benutzer, die nur im AD vorhanden sind, beim ersten Login in der lokalen Datenbank an \parencite{reviewboard-ad}.
  
 \section{Fazit der Vorfeldanalyse}
  
 \subsection{Getroffene Entscheidungen}
  
-Durch beide Analysen haben sich folgende Entscheidungen ergeben:
+Aus beiden Analysen haben sich folgende Entscheidungen ergeben:
  
 \begin{itemize}
-  \item \textbf{Docker Compose:} Wir haben uns entschieden, Docker zu verwenden. Die Plattform soll in einem Container laufen und gemeinsam mit Docker Compose beschrieben bzw. auch gestartet werden. Darunter Django, DB usw. Die Beschreibung mit dem Code wird gemeinsam auf einem GitHub-Repository hochgepusht. Der Grund dafür, dass wir Docker verwenden, ist, dass es sich leicht auf einem Server aufbauen lässt und dass es weniger Aufwand ist im Vergleich zu Moodle.
-  \item \textbf{PostgreSQL:} Die Datenbank läuft in einem eigenen Container. Sie soll nur durch die Anwendung erreichbar sein, bzw. auch für die Admins.
-  \item \textbf{Datenbankstruktur:} \Jai ist für die Struktur der Datenbank zuständig. Er macht das ER-Diagramm und die Tabellenbeschreibung. Änderungen laufen über Migrationen im Repository. Die Umsetzung vom Backend bleibt bei \Luca.
-  \item \textbf{Active Directory:} Damit \Jai auf seine Stunden kommt, macht er ein eigenes Active Directory für das Projekt. Dieses wird voraussichtlich auf demselben Server laufen, auf dem Docker läuft. Die Anmeldung muss verschlüsselt sein, damit persönliche Daten nicht von außen gestohlen werden können. Es werden auch im Active Directory Benutzer mit ihren jeweiligen Rollen festgelegt, welche beim initialen Login zugeteilt werden. Beim Active Directory können mit Testusern Konzepte getestet werden.
-  \item \textbf{Export-/Import-Funktionalität:} Lerninhalte werden mit vorgeschriebenen Dateien eingefügt (voraussichtlich CSV). Beim Import sollen keine Duplikate entstehen. Beim Import wird nur hinzugefügt. Beim Export hingegen wird der Inhalt in einem übersichtlichen Zustand ausgegeben.
-  \item \textbf{Backup-Konzept:} Geplant sind regelmäßige vorgegebene Backups der Datenbank und des Active Directory. Wiederherstellungstests sind auch wichtig.
-  \item \textbf{Testing:} Lasttests mit verschiedenen Umständen werden mit den festgelegten Messgrößen ausgeführt. Zusätzlich wird der Neuaufbau durch das Repository getestet. Diese Ergebnisse werden dokumentiert.
+  \item \textbf{Einrichtung ohne Docker:} Die Anwendung läuft direkt auf dem Server, ohne Container. Damit sich die Umgebung dennoch jederzeit neu aufbauen lässt, wird die Einrichtung in Skripten und Konfigurationsdateien beschrieben. Diese Beschreibung wird gemeinsam mit dem Code in einem GitHub-Repository abgelegt. So bleibt der Aufbau übersichtlich, und der Aufwand ist im Vergleich zu Moodle geringer.
+  \item \textbf{PostgreSQL:} Die Datenbank läuft auf dem Server und soll nur durch die Anwendung sowie für Administratoren erreichbar sein.
+  \item \textbf{Datenbankstruktur:} \Jai ist für die Struktur der Datenbank zuständig. Er erstellt das ER-Diagramm und die Tabellenbeschreibung. Änderungen laufen über Migrationen im Repository. Die Umsetzung im Backend bleibt bei \Luca.
+  \item \textbf{Active Directory:} Da kein Zugriff auf das Active Directory der Schule besteht, ist ein eigenes Active Directory für das Projekt notwendig. Es läuft auf einer eigenen virtuellen Maschine, getrennt vom Anwendungsserver. Die Anmeldung muss verschlüsselt erfolgen, damit persönliche Daten nicht von außen abgegriffen werden können. Im Active Directory werden Benutzer mit ihren jeweiligen Rollen festgelegt, die beim ersten Login zugeteilt werden. Mit Testbenutzern können die Konzepte getestet werden.
+  \item \textbf{Import und Export:} Lerninhalte werden über vorgegebene Dateien importiert (voraussichtlich CSV). Beim Import werden keine Duplikate angelegt, und es wird nur hinzugefügt. Der Export gibt die Inhalte in einem übersichtlichen Format aus.
+  \item \textbf{Backup-Konzept:} Geplant sind regelmäßige, automatisierte Backups der Datenbank und des Active Directory. Wiederherstellungstests gehören ebenfalls dazu.
+  \item \textbf{Testing:} Lasttests werden unter verschiedenen Bedingungen mit den festgelegten Messgrößen durchgeführt. Zusätzlich wird der Neuaufbau über das Repository getestet. Die Ergebnisse werden dokumentiert.
 \end{itemize}
  
 \subsection{Risiken und offene Fragen}
  
 \begin{itemize}
-  \item \textbf{Alles auf einem Server:} Anwendung, Datenbank und Active Directory auf demselben Server ist am sinnvollsten. Sollte sich ein Grund ergeben, mehrere Server zu verwenden, wird das auch so umgesetzt.
-  \item \textbf{Einarbeitung in Docker:} Docker und Docker Compose müssen zuerst gelernt und verstanden werden, damit wir sie richtig umsetzen können.
-  \item \textbf{Änderungen an der Struktur:} Backend und Frontend sind von der Datenbank abhängig. Diese muss direkt ganz am Anfang richtig umgesetzt werden.
-  \item \textbf{Anzahl der Benutzer:} Die Menge an Personen, die online sein werden, ist noch nicht bekannt und müsste durch Lasttests getestet werden.
+  \item \textbf{Anwendung und Datenbank auf einem Server:} Es ist am sinnvollsten, Anwendung und Datenbank auf demselben Server zu betreiben. Ergibt sich ein Grund, mehrere Server zu verwenden, wird dies entsprechend umgesetzt.
+  \item \textbf{Neuaufbau ohne Container:} Da keine Container verwendet werden, müssen die Skripte und Konfigurationsdateien sorgfältig gepflegt und regelmäßig getestet werden, damit sich der Server tatsächlich neu aufbauen lässt.
+  \item \textbf{Änderungen an der Struktur:} Backend und Frontend hängen von der Datenbank ab. Sie muss daher gleich zu Beginn korrekt umgesetzt werden.
+  \item \textbf{Anzahl der Benutzer:} Wie viele Personen gleichzeitig online sein werden, ist noch nicht bekannt und muss durch Lasttests untersucht werden.
 \end{itemize}
  
 \section*{Abbildungsverzeichnis (\Jai)}
